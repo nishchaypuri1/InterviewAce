@@ -1,0 +1,20 @@
+create table if not exists public.sessions (
+  id uuid default gen_random_uuid() primary key,
+  user_id uuid references public.profiles(id) on delete cascade not null,
+  job_role text not null,
+  interview_type text not null,
+  company_name text default 'General',
+  language text default 'english',
+  total_questions int default 5,
+  questions_answered int default 0,
+  total_score numeric(4,1) default 0,
+  overall_feedback text,
+  top_strengths text[],
+  areas_to_improve text[],
+  hiring_likelihood text,
+  recommended_resources text[],
+  status text default 'active',
+  resume_url text,
+  created_at timestamptz default now(),
+  completed_at timestamptz
+);
